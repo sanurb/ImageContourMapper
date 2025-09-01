@@ -1,0 +1,1729 @@
+========================
+CODE SNIPPETS
+========================
+TITLE: Setup Tests
+DESCRIPTION: Prepares the environment and dependencies required for running tests. This command can be executed using either Python or R scripts.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_6
+
+LANGUAGE: bash
+CODE:
+```
+# Run setup script for tests
+$ npm run setup-tests.py # or npm run setup-tests.R
+```
+
+----------------------------------------
+
+TITLE: Develop Dash Core Components: Setup and Build
+DESCRIPTION: Provides instructions for setting up the Dash Core Components package in a development environment. This includes creating a virtual environment, installing dependencies with development extras, and running the build process for all Dash components.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/README.md#_snippet_0
+
+LANGUAGE: bash
+CODE:
+```
+# It's recommended to install your python packages in a virtualenv
+# As of dash 2.0, python 3 is required
+$ python -m venv venv && . venv/bin/activate
+
+# make sure dash is installed with dev and testing dependencies
+$ pip install -e .[dev,testing]  # in some shells you need \ to escape []
+
+# run the build process - this will build all of dash, including dcc
+$ npm ci && npm run build
+
+# install dcc in editable mode
+$ pip install -e .
+```
+
+----------------------------------------
+
+TITLE: Install Dependencies
+DESCRIPTION: Steps to set up a virtual environment, install Python development dependencies, and install npm packages required for building components.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-html-components/README.md#_snippet_0
+
+LANGUAGE: sh
+CODE:
+```
+$ virtualenv venv
+$ venv/bin/activate
+# venv\Scripts\activate for Windows
+```
+
+LANGUAGE: sh
+CODE:
+```
+$ pip install -r dev-requirements.txt
+```
+
+LANGUAGE: sh
+CODE:
+```
+$ npm ci
+```
+
+----------------------------------------
+
+TITLE: Install Dash with Testing Dependencies
+DESCRIPTION: Instructions for users to install Dash with the `dash.testing` dependencies after they were removed as strong dependencies, requiring explicit installation.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CHANGELOG.md#_snippet_96
+
+LANGUAGE: Bash
+CODE:
+```
+pip install dash[testing]
+```
+
+----------------------------------------
+
+TITLE: Install and Verify Node.js and npm using nvm
+DESCRIPTION: Commands to install the latest version of Node.js and npm using the Node Version Manager (nvm). It also includes steps to activate the environment and verify the installation by checking version numbers.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_1
+
+LANGUAGE: bash
+CODE:
+```
+nvm install latest
+nvm use latest
+node -v
+npm -v
+```
+
+----------------------------------------
+
+TITLE: Install Dash and Dependencies
+DESCRIPTION: Installs the Dash package and its development dependencies using pip and npm. The `.[ci,dev,testing,celery,diskcache]` part installs optional dependencies for CI, development, and testing. For npm, `npm ci` ensures an exact dependency installation based on `package-lock.json`.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_3
+
+LANGUAGE: bash
+CODE:
+```
+# Install Python dependencies
+$ pip install -e .[ci,dev,testing,celery,diskcache]  # in some shells you need \ to escape []
+
+# Install Node.js dependencies
+$ npm ci
+```
+
+----------------------------------------
+
+TITLE: Install Dash DataTable
+DESCRIPTION: Installs the Dash library, which is a prerequisite for using the DataTable component. This command uses pip, the Python package installer.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-table/README.md#_snippet_0
+
+LANGUAGE: bash
+CODE:
+```
+pip install dash
+```
+
+----------------------------------------
+
+TITLE: Simple DatePickerRange Example with Callback
+DESCRIPTION: Demonstrates a basic implementation of the DatePickerRange component in Dash R, including setting allowed dates and an initial visible month. It also shows how to tie the component's start and end dates to a callback function to display selected date information.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_32
+
+LANGUAGE: R
+CODE:
+```
+library(dashHtmlComponents)
+library(dash)
+
+app = Dash$new()
+
+app$layout(
+  htmlDiv(
+    list(
+      dccDatePickerRange(
+        id='my-date-picker-single',
+        min_date_allowed=as.Date('1995-8-5'),
+        max_date_allowed=as.Date('2017-9-19'),
+        initial_visible_month=as.Date('2017-8-5'),
+        end_date = as.Date('2017-8-5')
+      ),
+      htmlDiv(id='output-container-date-picker-range')
+    )
+  )
+)
+
+app$callback(
+  output = list(id='output-container-date-picker-range', property = 'children'),
+  params = list(input(id = 'my-date-picker-range', property = 'start_date'),
+                input(id = 'my-date-picker-range', property = 'end_date')),
+  function(start_date, end_date){
+    string_prefix = 'You have selected: '
+
+    if(is.null(start_date) == FALSE){
+      start_date = format(as.Date(start_date), format = '%B %d,%Y')
+      string_prefix = paste(string_prefix, 'Start Date ', start_date, sep = "")
+    }
+    if(is.null(end_date) == FALSE){
+      end_date = format(as.Date(end_date), format = '%B %d,%Y')
+      string_prefix = paste(string_prefix, 'End Date: ', end_date, sep = "")
+
+    }
+    if(nchar(string_prefix) == nchar('You have selected: ')){
+      return('Select a date to see it displayed here')
+    }
+    else{
+      return(string_prefix)
+    }
+  }
+
+)
+
+app$run_server()
+```
+
+----------------------------------------
+
+TITLE: Test Dash HTML Components Python Tarball Locally
+DESCRIPTION: Instructions to test the generated distribution tarball by copying it into a new environment and installing it locally. This step verifies the integrity and installability of the package before official publication.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-html-components/README.md#_snippet_7
+
+LANGUAGE: Shell
+CODE:
+```
+pip install dash-html-components-<new-version>.tar.gz
+```
+
+----------------------------------------
+
+TITLE: Run Dash Server
+DESCRIPTION: Provides the command to start the Dash development server, making the application accessible via a web browser. This method includes various options for configuration.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/MAKE_A_NEW_BACK_END.md#_snippet_6
+
+LANGUAGE: python
+CODE:
+```
+app.run_server(...)
+```
+
+----------------------------------------
+
+TITLE: Install Dependencies with npm
+DESCRIPTION: Installs all necessary project dependencies, including development tools and libraries. This command should be run after cloning the repository or pulling changes to ensure the development environment is up-to-date. Requires Node.js and npm.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/CONTRIBUTING.md#_snippet_1
+
+LANGUAGE: bash
+CODE:
+```
+npm install
+```
+
+----------------------------------------
+
+TITLE: Dash Renderer Build Commands
+DESCRIPTION: A suite of Python-based command-line tools for managing the build process of the Dash Renderer. These commands handle cleaning, installing dependencies, bundling assets, and generating source maps for debugging.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_8
+
+LANGUAGE: shell
+CODE:
+```
+renderer clean
+# Deletes all previously generated assets.
+
+renderer npm
+# Installs all npm modules using package.json.
+
+renderer bundles
+# Copies peer dependencies, bundles assets, and generates __init__.py.
+
+renderer digest
+# Computes content hashes for assets and dumps to digest.json.
+
+renderer build
+# Runs clean, npm, bundles, and digest in sequence.
+
+renderer build local
+# Runs the full build process and generates source maps for debugging.
+```
+
+----------------------------------------
+
+TITLE: Perform Complete Dash Renderer Build
+DESCRIPTION: Executes the `clean`, `npm`, `bundles`, and `digest` commands sequentially, providing a full build process for Dash Renderer from scratch.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_12
+
+LANGUAGE: Shell
+CODE:
+```
+renderer build
+```
+
+----------------------------------------
+
+TITLE: Verify Installation
+DESCRIPTION: Checks if the Dash package has been successfully installed and is recognized by the Python environment. It lists installed packages and filters for those starting with 'dash'.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_7
+
+LANGUAGE: bash
+CODE:
+```
+$ pip list | grep dash
+```
+
+----------------------------------------
+
+TITLE: Default Dropdown Example
+DESCRIPTION: Demonstrates a basic dccDropdown component with a list of options and multi-select enabled. It shows how to define options and pre-select multiple values.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_0
+
+LANGUAGE: R
+CODE:
+```
+dccDropdown(
+  options=list(
+    list(label="New York City", value="NYC"),
+    list(label="Montréal", value="MTL"),
+    list(label="San Francisco", value="SF")
+  ),
+  value=list("MTL", "NYC"),
+  multi=TRUE
+)
+```
+
+----------------------------------------
+
+TITLE: Install Module Locally
+DESCRIPTION: Installs the dash-html-components module locally after generating metadata and building the JavaScript bundle. This command is used for testing local changes.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-html-components/README.md#_snippet_3
+
+LANGUAGE: sh
+CODE:
+```
+$ npm run install-local
+```
+
+LANGUAGE: python
+CODE:
+```
+$ python setup.py install
+```
+
+----------------------------------------
+
+TITLE: Dash R Loading Component Example
+DESCRIPTION: Demonstrates the usage of the `dccLoading` component in Dash R to display spinners during callback execution. It shows how to configure spinner types and handle nested loading states. The example includes two callbacks that trigger local spinners based on input values.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_58
+
+LANGUAGE: R
+CODE:
+```
+library(dash)
+
+app = Dash$new()
+
+app$layout(htmlDiv(
+  children=list(
+    htmlH3("Edit text input to see loading state"),
+    dccInput(id="input-1", value='Input triggers local spinner'),
+    dccLoading(id="loading-1", children=list(htmlDiv(id="loading-output-1")), type="default"),
+    htmlDiv(
+      list(
+        dccInput(id="input-2", value='Input triggers nested spinner'),
+        dccLoading(
+          id="loading-2",
+          children=list(htmlDiv(list(htmlDiv(id="loading-output-2")))),
+          type="circle"
+        )
+      )
+    )
+  )
+))
+
+app$callback(
+  output = list(id='loading-output-1', property = 'children'),
+  params = list(input(id = 'input-1', property = 'value')),
+  function(value){
+    Sys.sleep(1)
+    return(value)
+  }
+)
+
+
+app$callback(
+  output = list(id='loading-output-2', property = 'children'),
+  params = list(input(id = 'input-2', property = 'value')),
+  function(value){
+    Sys.sleep(1)
+    return(value)
+  }
+)
+
+
+app$run_server()
+```
+
+----------------------------------------
+
+TITLE: Publish Dash HTML Components to PyPI
+DESCRIPTION: Command to upload the distribution tarball to PyPI using `twine`. This makes the Python package publicly available for installation via `pip`.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-html-components/README.md#_snippet_8
+
+LANGUAGE: Shell
+CODE:
+```
+twine upload dist/*
+```
+
+----------------------------------------
+
+TITLE: Create and Activate Virtual Environment
+DESCRIPTION: Sets up a Python virtual environment for development. This ensures dependencies are isolated. The commands differ slightly between Linux/Mac and Windows.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_2
+
+LANGUAGE: bash
+CODE:
+```
+## Linux/Mac:
+# On some Linux/Mac environments, use "." instead of "source"
+$ python3 -m venv .venv/dev
+$ source .venv/dev/bin/activate
+```
+
+LANGUAGE: bash
+CODE:
+```
+## Windows:
+$ python -m venv .venv/dev
+$ source .venv/dev/scripts/activate
+```
+
+----------------------------------------
+
+TITLE: DatePickerSingle Month Format Examples
+DESCRIPTION: Shows how to configure the month format for calendar headers in the DatePickerSingle component. These examples demonstrate using different string tokens to alter the appearance of month and year displays.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_28
+
+LANGUAGE: R
+CODE:
+```
+dccDatePickerSingle(
+  month_format="MMM Do, YY",
+  placeholder="MMM Do, YY",
+  date=format(as.Date("2017-6-21"), format = "%Y,%m,%d")
+)
+# Displays "06/21/2017"
+
+dccDatePickerSingle(
+  month_format="M-D-Y-Q",
+  placeholder="M-D-Y-Q",
+  date=format(as.Date("2017-6-21"), format = "%Y,%m,%d")
+)
+# Displays "06/21/2017"
+
+dccDatePickerSingle(
+  month_format="MMMM Y",
+  placeholder="MMMM Y",
+  date=format(as.Date("2020-2-29"), format = "%Y,%m,%d")
+)
+# Displays "02/29/2020"
+```
+
+----------------------------------------
+
+TITLE: Start Dash Component Build Watcher
+DESCRIPTION: Command to start a build watcher that automatically rebuilds Dash components whenever source files are modified, facilitating rapid development and testing.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/README.md#_snippet_2
+
+LANGUAGE: sh
+CODE:
+```
+npm run build:watch
+```
+
+----------------------------------------
+
+TITLE: Run a Dash Layout for Component Testing
+DESCRIPTION: Example command to run a Python Dash application layout. This is used for testing custom components by importing 'dash_core_components' into the layout file and then executing it.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/README.md#_snippet_3
+
+LANGUAGE: python
+CODE:
+```
+# Import dash_core_components to your layout, then run it:
+$ python my_dash_layout.py
+```
+
+----------------------------------------
+
+TITLE: DatePickerSingle Display Format Examples
+DESCRIPTION: Illustrates how to customize the display format of selected dates in the DatePickerSingle component using various string tokens. These examples show different permutations for year, month, day, and timestamp representations.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_27
+
+LANGUAGE: R
+CODE:
+```
+dccDatePickerSingle(
+    date="2017-06-21",
+    display_format="MMM Do, YY"
+)
+
+# Displays "Jun 21st, 17"
+
+dccDatePickerSingle(
+    date=format(as.Date("2017-6-21"), format = "%Y,%m,%d"),
+  display_format="M-D-Y-Q"
+)
+# Displays "6-21-2017-2"
+
+dccDatePickerSingle(
+    date=format(as.Date("2017-6-21"), format = "%Y,%m,%d"),
+  display_format="MMMM Y, DD"
+)
+# Displays "June 2017, 21"
+
+dccDatePickerSingle(
+  date=format(as.Date("2017-6-21"), format = "%Y,%m,%d"),
+  display_format="X"
+)
+# Displays "1498017600"
+```
+
+----------------------------------------
+
+TITLE: Configure Dash Startup Route on Initialization
+DESCRIPTION: Allows setting up custom routes during the Dash application initialization process, providing more control over application routing from the start.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CHANGELOG.md#_snippet_12
+
+LANGUAGE: APIDOC
+CODE:
+```
+Dash application initialization now supports custom route setup.
+```
+
+----------------------------------------
+
+TITLE: R: Upload and Display Images with Dash
+DESCRIPTION: This example shows how to handle image uploads using the `dccUpload` component in an R Dash application. When an image file is uploaded, its base64 encoded content is captured and then rendered directly within the application using the `htmlImg` component. The code includes setup for the layout and a callback function to process the uploaded image data, displaying the filename, upload date, and the image itself.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_45
+
+LANGUAGE: R
+CODE:
+```
+library(dashHtmlComponents)
+library(dash)
+library(anytime)
+
+app = Dash$new()
+
+app$layout(htmlDiv(list(
+  dccUpload(
+    id='upload-image',
+    children=htmlDiv(list(
+      'Drag and Drop or ',
+      htmlA('Select Files')
+    )),
+    style=list(
+      'width'= '100%',
+      'height'= '60px',
+      'lineHeight'= '60px',
+      'borderWidth'= '1px',
+      'borderStyle'= 'dashed',
+      'borderRadius'= '5px',
+      'textAlign'= 'center',
+      'margin'= '10px'
+    ),
+    # Allow multiple files to be uploaded
+    multiple=TRUE
+  ),
+  htmlDiv(id='output-image-upload')
+)))
+
+parse_content = function(contents, filename, date){
+  return(htmlDiv(list(
+    htmlH5(filename),
+    htmlH6(anytime(date)),
+           htmlImg(src=contents),
+           htmlHr(),
+           htmlDiv('Raw Content'),
+            htmlPre(paste(substr(toJSON(contents), 1, 100), "..."), style=list(
+      'whiteSpace'= 'pre-wrap',
+      'wordBreak'= 'break-all'
+    ))
+   )))
+}
+
+app$callback(
+  output = list(id='output-image-upload', property = 'children'),
+  params = list(input(id = 'upload-image', property = 'contents'),
+                state(id = 'upload-image', property = 'filename'),
+                state(id = 'upload-image', property = 'last_modified')),
+  function(list_of_contents, list_of_names, list_of_dates){
+    if(is.null(list_of_contents) == FALSE){
+      children = lapply(1:length(list_of_contents), function(x){
+        parse_content(list_of_contents[[x]], list_of_names[[x]], list_of_dates[[x]])
+      })
+    } else{
+
+    }
+    return(children)
+  }
+)
+
+app$run_server()
+
+```
+
+----------------------------------------
+
+TITLE: Dash R: dccTextarea Component
+DESCRIPTION: Provides an example of using the dccTextarea component in R for multi-line text input. It shows how to set placeholder text, initial value, and styling for the textarea element.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_19
+
+LANGUAGE: R
+CODE:
+```
+library(dash)
+
+dccTextarea(
+  placeholder = "Enter a value...",
+  value = "This is a TextArea component",
+  style = list("width" = "100%")
+)
+```
+
+----------------------------------------
+
+TITLE: Build Component Bundles
+DESCRIPTION: Builds the JavaScript bundles for Dash components from their source code. The process varies slightly between Linux/Mac and Windows, with Windows using a specific `first-build` script.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_4
+
+LANGUAGE: bash
+CODE:
+```
+## Linux/Mac:
+# Runs `renderer build` and `npm build` in dcc, html, table
+$ npm run build
+```
+
+LANGUAGE: bash
+CODE:
+```
+## Windows:
+# Adds extra steps for Windows systems
+$ npm run first-build
+```
+
+----------------------------------------
+
+TITLE: Perform Local Dash Renderer Build with Source Maps
+DESCRIPTION: Runs the same build sequence as `renderer build` but additionally generates source maps, which are crucial for debugging purposes during local development of Dash Renderer.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_13
+
+LANGUAGE: Shell
+CODE:
+```
+renderer build local
+```
+
+----------------------------------------
+
+TITLE: Clone Dash Repository using Git
+DESCRIPTION: Instructions for cloning the Plotly Dash repository from GitHub. It provides two common methods for cloning the repository to your local machine.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_0
+
+LANGUAGE: bash
+CODE:
+```
+git clone https://github.com/<your_user_name>/dash.git
+```
+
+LANGUAGE: bash
+CODE:
+```
+git clone git@github.com:<your_user_name>/dash.git
+```
+
+----------------------------------------
+
+TITLE: Markdown Component: Unordered Lists
+DESCRIPTION: Provides an example of creating nested unordered lists using the dccMarkdown component. Standard Markdown list syntax with asterisks and indentation is used.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_40
+
+LANGUAGE: R
+CODE:
+```
+library(dash)
+
+dccMarkdown('
+* Item 1
+* Item 2
+  * Item 2a
+  * Item 2b
+')
+```
+
+----------------------------------------
+
+TITLE: Git Contribution Workflow
+DESCRIPTION: Recommended Git practices for contributing to the Dash repository, focusing on organizing commits for easier code reviews and potential cherry-picking. Includes suggestions for using Git desktop tools.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_10
+
+LANGUAGE: git
+CODE:
+```
+# Follow GitHub flow: create a feature branch and submit a PR.
+# Organize commits logically for code reviews and cherry-picking.
+# Example: https://github.com/plotly/dash-core-components/pull/548
+```
+
+----------------------------------------
+
+TITLE: Run All Project Tests
+DESCRIPTION: This command executes the entire test suite for the Dash project. It first runs all Python-based pytest tests, then navigates to the `dash-renderer` directory to run JavaScript-based Jest unit tests.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_15
+
+LANGUAGE: Shell
+CODE:
+```
+npm run test
+```
+
+----------------------------------------
+
+TITLE: DatePickerSingle Clearable and Portal Example
+DESCRIPTION: Shows how to enable the 'clearable' functionality for the DatePickerSingle component, allowing users to easily remove the selected date. It also demonstrates using a portal display with `with_portal=TRUE`.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_30
+
+LANGUAGE: R
+CODE:
+```
+dccDatePickerSingle(
+    clearable=TRUE,
+    with_portal=TRUE,
+    date=format(as.Date("2017-6-21"), format = "%Y,%m,%d")
+)
+# Displays "06/21/2017"
+```
+
+----------------------------------------
+
+TITLE: Multi-Value Dropdown Configuration
+DESCRIPTION: Illustrates a dccDropdown component where the `multi` property is set to TRUE, allowing users to select more than one value simultaneously. This example shows a single pre-selected value.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_1
+
+LANGUAGE: R
+CODE:
+```
+dccDropdown(
+  options=list(
+    list(label="New York City", value="NYC"),
+    list(label="Montréal", value="MTL"),
+    list(label="San Francisco", value="SF")
+  ),
+  value="MTL",
+  id="my-dropdown"
+)
+```
+
+----------------------------------------
+
+TITLE: Watch for Component Changes
+DESCRIPTION: Starts a watcher process to automatically rebuild components when source files change during development.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-html-components/README.md#_snippet_2
+
+LANGUAGE: sh
+CODE:
+```
+$ npm run build:watch
+```
+
+----------------------------------------
+
+TITLE: Use Temporary Package for Development
+DESCRIPTION: Installs a temporary package, such as `plotly.js-dist-min`, by placing its `.tgz` file in the `packages/` folder. This is useful for integrated development of new features or bug fixes across related packages. Requires Node.js and npm.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/CONTRIBUTING.md#_snippet_4
+
+LANGUAGE: bash
+CODE:
+```
+npm install
+```
+
+----------------------------------------
+
+TITLE: Lint React Components with npm
+DESCRIPTION: Lints additions to React components using the project's defined ESLint rules. This ensures code quality and consistency across the project. It requires Node.js and npm to be installed.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/CONTRIBUTING.md#_snippet_0
+
+LANGUAGE: bash
+CODE:
+```
+npm run lint
+```
+
+----------------------------------------
+
+TITLE: Improved Webdriver Error Reporting in Dash Testing
+DESCRIPTION: Enhances error reporting by ensuring the original error is not swallowed when attempting to get the webdriver, making it easier to diagnose issues related to webdriver setup.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CHANGELOG.md#_snippet_40
+
+LANGUAGE: APIDOC
+CODE:
+```
+Webdriver:
+  Error Handling: Original errors are no longer swallowed when acquiring the webdriver, improving debuggability.
+```
+
+----------------------------------------
+
+TITLE: Basic RangeSlider with Callback in Dash R
+DESCRIPTION: Demonstrates a simple dccRangeSlider setup in Plotly Dash using R. It shows how to initialize the slider with min, max, step, and initial values, and how to connect it to a callback to display the selected range.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_11
+
+LANGUAGE: R
+CODE:
+```
+library(dash)
+
+app <- Dash$new()
+
+app$layout(
+  htmlDiv(
+    list(
+      dccRangeSlider(
+        id='my-range-slider',
+        min=0,
+        max=20,
+        step=0.5,
+        value=list(5, 15)
+      ),
+      htmlDiv(id='output-container-range-slider')
+    )
+  )
+)
+
+app$callback(
+  output(id = 'output-container-range-slider', property='children'),
+  params=list(input(id='my-range-slider', property='value')),
+  function(value) {
+    sprintf('You have selected [%0.1f, %0.1f]', value[1], value[2])
+  })
+
+app$run_server()
+
+```
+
+----------------------------------------
+
+TITLE: Dash DataTable - Data and Columns Definition (Before)
+DESCRIPTION: This example demonstrates the previous requirement to explicitly provide both `data` and `columns` when initializing a Dash `DataTable`, often involving converting a DataFrame to a dictionary and creating column definitions.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CHANGELOG.md#_snippet_59
+
+LANGUAGE: Python
+CODE:
+```
+dash_table.DataTable(data=df.to_dict('records'), columns=[{'name': i, 'id': i} for i in df.columns])
+```
+
+----------------------------------------
+
+TITLE: Dash Tabs with Inline Styles
+DESCRIPTION: This example shows how to style Dash Tabs components directly within the R code using style dictionaries for individual tabs and the tab container. This approach is suitable for simpler, component-specific styling.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_51
+
+LANGUAGE: R
+CODE:
+```
+library(dashHtmlComponents)
+library(dash)
+
+app = Dash$new()
+
+tabs_styles = list(
+  'height'= '44px'
+)
+
+tab_style = list(
+  'borderBottom'= '1px solid #d6d6d6',
+  'padding'= '6px',
+  'fontWeight'= 'bold'
+)
+
+tab_selected_style = list(
+  'borderTop'= '1px solid #d6d6d6',
+  'borderBottom'= '1px solid #d6d6d6',
+  'backgroundColor'= '#119DFF',
+  'color'= 'white',
+  'padding'= '6px'
+)
+
+app$layout(htmlDiv(list(
+  dccTabs(id="tabs-styled-with-inline", value='tab-1', children=list(
+    dccTab(label='Tab 1', value='tab-1', style=tab_style, selected_style=tab_selected_style),
+    dccTab(label='Tab 2', value='tab-2', style=tab_style, selected_style=tab_selected_style),
+    dccTab(label='Tab 3', value='tab-3', style=tab_style, selected_style=tab_selected_style),
+    dccTab(label='Tab 4', value='tab-4', style=tab_style, selected_style=tab_selected_style)
+    ), style=tabs_styles),
+  htmlDiv(id='tabs-content-inline')
+  )))
+
+app$callback(
+  output = list(id='tabs-content-inline', property = 'children'),
+  params = list(input(id = 'tabs-styled-with-inline', property = 'value')),
+  function(tab){
+    if(tab == 'tab-1'){
+      return(htmlDiv(
+        list(htmlH3('Tab content 1'))
+      ))
+    } else if(tab == 'tab-2'){
+      return(htmlDiv(
+        list(htmlH3('Tab content 2'))
+      ))
+    } else if(tab == 'tab-3'){
+      return(htmlDiv(
+        list(htmlH3('Tab content 3'))
+      ))
+    } else if(tab == 'tab-4'){
+      return(htmlDiv(
+        list(htmlH3('Tab content 4'))
+      ))
+    }
+  }
+)
+
+app$run_server()
+```
+
+----------------------------------------
+
+TITLE: DatePickerRange: Minimum Nights, Clearable, and Portals
+DESCRIPTION: Shows how to set minimum nights between selected dates, enable clearing of selected dates, and configure portal display for the DatePickerRange component. Includes setting a start date.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_36
+
+LANGUAGE: R
+CODE:
+```
+dccDatePickerRange(
+  minimum_nights = 5,
+  clearable = TRUE,
+  with_portal = TRUE,
+  start_date  =  format(as.Date("2017-6-21"), format  =  "%Y,%m,%d")
+)
+```
+
+----------------------------------------
+
+TITLE: Dash Tabs with Color Props
+DESCRIPTION: This example demonstrates how to set the colors of Dash Tabs components using the `colors` prop. The `colors` prop accepts a dictionary specifying 'border', 'primary', and 'background' colors, allowing for quick theme adjustments.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_52
+
+LANGUAGE: R
+CODE:
+```
+library(dashHtmlComponents)
+library(dash)
+
+app = Dash$new()
+
+app$layout(htmlDiv(list(
+  dccTabs(id="tabs-styled-with-props", value='tab-1', children=list(
+    dccTab(label='1', value='tab-1'),
+    dccTab(label='2', value='tab-2')
+    ), colors=list(
+      "border"= "white",
+      "primary"= "gold",
+      "background"= "cornsilk"
+    )),
+  htmlDiv(id='tabs-content-props')
+  )))
+
+app$run_server()
+```
+
+----------------------------------------
+
+TITLE: Enhance Dash Process Runner with Raw Command and Start Timeout Options
+DESCRIPTION: Introduces `raw_command` and `start_timeout` options for the Dash process runner. `raw_command` allows specifying a custom command with higher priority than the default waitress command, while `start_timeout` helps manage startup times for large applications.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CHANGELOG.md#_snippet_93
+
+LANGUAGE: APIDOC
+CODE:
+```
+dash.testing.process_runner options:
+  raw_command: str
+    Description: A raw command string to execute, taking precedence over default server commands (e.g., waitress).
+  start_timeout: Optional[int]
+    Description: An optional timeout in seconds for the application to start, useful for large applications.
+```
+
+----------------------------------------
+
+TITLE: Handle Dash App URLs and Pathnames for Deployment
+DESCRIPTION: This example demonstrates how to use `app.get_relative_path` to construct URLs for links and assets, and `app.trim_relative_path` to process `dcc.Location` pathnames for routing. These functions are crucial for Dash applications deployed with a URL prefix, such as on Dash Enterprise, ensuring correct path resolution and routing logic.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CHANGELOG.md#_snippet_82
+
+LANGUAGE: Python
+CODE:
+```
+app.layout = html.Div([
+    dcc.Location(id='url'),
+    html.Div(id='content')
+])
+@app.callback(Output('content', 'children'), [Input('url', 'pathname')])
+def display_content(path):
+    page_name = app.strip_relative_path(path)
+    if not page_name:  # None or ''
+        return html.Div([
+            html.Img(src=app.get_relative_path('/assets/logo.png')),
+            dcc.Link(href=app.get_relative_path('/page-1')),
+            dcc.Link(href=app.get_relative_path('/page-2')),
+        ])
+    elif page_name == 'page-1':
+        return chapters.page_1
+    if page_name == "page-2":
+        return chapters.page_2
+```
+
+----------------------------------------
+
+TITLE: Basic Dash App Callback and Server Run
+DESCRIPTION: Demonstrates setting up a basic Dash application with a callback function to handle user interactions and running the server to host the application.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_53
+
+LANGUAGE: R
+CODE:
+```
+app$callback(
+  output = list(id='tabs-content-props', property = 'children'),
+  params = list(input(id = 'tabs-styled-with-props', property = 'value')),
+  function(tab){
+    if(tab == 'tab-1'){
+      return(htmlDiv(
+        list(htmlH3('Tab content 1'))
+      ))
+    } else if(tab == 'tab-2'){
+      return(htmlDiv(
+        list(htmlH3('Tab content 2'))
+      ))
+    }
+  })
+
+app$run_server()
+```
+
+----------------------------------------
+
+TITLE: Run Pytest Tests by Path or Keyword
+DESCRIPTION: Pytest offers flexible options for running a subset of tests. You can specify a directory or file path to run all tests within it, or use the `-k` flag to filter tests by a keyword present in their names, allowing for targeted execution.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_16
+
+LANGUAGE: Shell
+CODE:
+```
+pytest tests/unit
+```
+
+LANGUAGE: Shell
+CODE:
+```
+pytest -k cbcx004
+```
+
+LANGUAGE: Shell
+CODE:
+```
+pytest -k cbcx
+```
+
+----------------------------------------
+
+TITLE: Set Placeholder Text for Dropdown
+DESCRIPTION: Illustrates how to define custom placeholder text that is displayed in a dccDropdown when no value is currently selected. This guides the user on what action to take.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_4
+
+LANGUAGE: R
+CODE:
+```
+dccDropdown(
+  options=list(
+    list(label="New York City", value="NYC"),
+    list(label="Montréal", value="MTL"),
+    list(label="San Francisco", value="SF")
+  ),
+  placeholder="Select a city"
+)
+```
+
+----------------------------------------
+
+TITLE: Enable/Disable Dash Undo/Redo Toolbar
+DESCRIPTION: Shows how to enable the undo/redo toolbar in Dash applications, which is disabled by default starting from Dash v1.0.0.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CHANGELOG.md#_snippet_101
+
+LANGUAGE: Python
+CODE:
+```
+from dash import Dash
+
+# Enable the undo/redo toolbar
+app = Dash(__name__, show_undo_redo=True)
+
+# Toolbar is disabled by default if not specified or set to False
+# app = Dash(__name__)
+```
+
+----------------------------------------
+
+TITLE: Update Plotly.js Dependency
+DESCRIPTION: Updates the version of `plotly.js-dist-min` in `package.json` to an exact version. After updating the version, run `npm install` and `npm run build` to incorporate the changes. This process also requires updating the `CHANGELOG.md` file with details of the Plotly.js release.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/CONTRIBUTING.md#_snippet_3
+
+LANGUAGE: bash
+CODE:
+```
+npm install
+```
+
+LANGUAGE: bash
+CODE:
+```
+npm run build
+```
+
+----------------------------------------
+
+TITLE: Update Specific Dash Component
+DESCRIPTION: Allows for building only a specific component, which is useful when developing a particular part of the library. This avoids rebuilding all components.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_5
+
+LANGUAGE: bash
+CODE:
+```
+# Example: build only dash-core-components
+$ dash-update-components "dash-core-components"
+```
+
+----------------------------------------
+
+TITLE: Dash Dropdown, RadioItem, Checklist - Options and Value (Before)
+DESCRIPTION: This example shows the previous method for defining `options` and `value` in Dash `Dropdown`, `RadioItem`, and `Checklist` components. Options were typically provided as a list of dictionaries, each containing explicit `label` and `value` keys.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CHANGELOG.md#_snippet_55
+
+LANGUAGE: Python
+CODE:
+```
+dcc.Dropdown(
+    options=[
+        {'label': 'New York', 'value': 'New York'},
+        {'label': 'Montreal', 'value': 'Montreal'},
+    ],
+    value='New York'
+)
+```
+
+LANGUAGE: Python
+CODE:
+```
+dcc.Dropdown(
+    options=[
+        {'label': 'New York', 'value': 'NYC'},
+        {'label': 'Montreal', 'value': 'MTL'},
+    ],
+    value='New York'
+)
+```
+
+----------------------------------------
+
+TITLE: Update Dash Component Build Artifacts
+DESCRIPTION: Updates the build artifacts and dependencies of specific Dash components (e.g., `dash-core-components`, `dash-html-components`, `dash_table`) within the main Dash repository. By default, it can update all packages.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_14
+
+LANGUAGE: Shell
+CODE:
+```
+dash-update-components "dash-core-components"
+```
+
+----------------------------------------
+
+TITLE: DatePickerRange Display and Month Formatting
+DESCRIPTION: Explains how to customize the display format of selected dates and the format of calendar headers in the DatePickerRange component using string tokens. Provides examples for various date and time representations.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_33
+
+LANGUAGE: R
+CODE:
+```
+dccDatePickerRange(
+  end_date  =  as.POSIXct("2017-6-21 23:59:59", tz  =  "GMT"),
+  display_format = "MMM Do, YY",
+  start_date_placeholder_text = "MMM Do, YY"
+)
+# Displays "Jun 21st, 17"
+
+dccDatePickerRange(
+    end_date = format(as.Date("2017-6-21"), format  =  "%Y,%m,%d"),
+    display_format = "M-D-Y-Q",
+    start_date_placeholder_text = "M-D-Y-Q"
+)
+# Displays "6-21-2017-2"
+
+dccDatePickerRange(
+    end_date = format(as.Date("2017-6-21"), format  =  "%Y,%m,%d"),
+    display_format = "MMMM Y, DD",
+    start_date_placeholder_text = "MMMM Y, DD"
+)
+# Displays "June 2017, 21"
+
+dccDatePickerRange(
+  end_date = format(as.Date("2017-6-21"), format  =  "%Y,%m,%d"),
+  display_format = "X",
+  start_date_placeholder_text = "X"
+)
+# Displays "1498017600"
+
+dccDatePickerRange(
+  display_format = "MMM Do, YY",
+  start_date_placeholder_text = "MMM Do, YY",
+  start_date = format(as.Date("2017-6-21"), format  =  "%Y,%m,%d")
+)
+# Displays "Jun 21st, 17"
+
+dccDatePickerRange(
+  display_format = "M-D-Y-Q",
+  start_date_placeholder_text = "M-D-Y-Q",
+  start_date = format(as.Date("2017-6-21"), format  =  "%Y,%m,%d")
+)
+# Displays "6-21-2017-2"
+
+dccDatePickerRange(
+  display_format = "MMMM Y",
+  start_date_placeholder_text = "MMMM Y",
+  start_date = format(as.Date("2017-6-21"), format  =  "%Y,%m,%d")
+)
+# Displays "June 2017"
+
+dccDatePickerRange(
+  display_format = "X",
+  start_date_placeholder_text = "X",
+  start_date = format(as.Date("2017-6-21"), format  =  "%Y,%m,%d")
+)
+# Displays "1498017600"
+```
+
+----------------------------------------
+
+TITLE: Dash R Button Basic Example with n_clicks
+DESCRIPTION: Demonstrates a basic Plotly Dash R application using an htmlButton. It utilizes the `n_clicks` property to track button clicks and updates an output div based on the button's click count and an input field's value. Requires the `dash` R library.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_24
+
+LANGUAGE: R
+CODE:
+```
+library(dash)
+
+app <- Dash$new()
+
+app$layout(
+  htmlDiv(
+    list(
+      htmlDiv(dccInput(id="input-box", type="text")),
+      htmlButton("Submit", id="button"),
+      htmlDiv(id="output-container-button",
+              children="Enter a value and press submit")
+    )
+  )
+)
+
+app$callback(
+  output = list(id = "output-container-button", property = 'children'),
+  params=list(input(id = "button", property = "n_clicks"),
+              input(id = "input-box", property = "value")),
+  function(n_clicks, value) {
+    sprintf("The input value was '%s' and the button has been clicked '%s' times", value, n_clicks)
+  })
+
+app$run_server()
+
+```
+
+----------------------------------------
+
+TITLE: Python Hooks for Dash Application Customization
+DESCRIPTION: Adds `dash.hooks` methods, allowing packages to integrate custom functionalities into Dash applications via `entry_points` in `setup.py`. These hooks enable modification of the app layout, definition of callbacks, setup procedures, error handling, and route management.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CHANGELOG.md#_snippet_10
+
+LANGUAGE: APIDOC
+CODE:
+```
+dash.hooks:
+  - layout(layout: object) -> object: Hook that takes the layout as an argument and must return a layout; can be used to wrap or add to the layout of Dash apps.
+  - callback: Function - Hook to define a callback to be added to Dash apps.
+  - clientside_callback: Function - Hook to define a clientside callback to be added to Dash apps.
+  - setup(app: Dash): None - Hook called before a Dash app is started, receiving an instance of the app as the first argument.
+  - error(error: Exception): None - Hook to receive all callback errors.
+  - index(index_string: str) -> str: Hook to change the Dash.index_string.
+  - route(route_path: str, view_func: Function): None - Hook to add a Flask route to the Dash app.
+```
+
+----------------------------------------
+
+TITLE: Initialize Dash App
+DESCRIPTION: Demonstrates the initial step of creating a Dash application instance in Python. This involves importing the Dash class and instantiating it.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/MAKE_A_NEW_BACK_END.md#_snippet_2
+
+LANGUAGE: python
+CODE:
+```
+from dash import Dash
+app = Dash(...)
+```
+
+----------------------------------------
+
+TITLE: Dash RangeSlider and Slider - Marks Definition (Before)
+DESCRIPTION: This example illustrates the prior method for explicitly defining `marks` in Dash `Slider` and `RangeSlider` components, typically requiring a dictionary mapping values to labels.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CHANGELOG.md#_snippet_57
+
+LANGUAGE: Python
+CODE:
+```
+dcc.Slider(marks={1: 2, 2: 2, 3: 3})
+```
+
+----------------------------------------
+
+TITLE: Dash Testing Commands
+DESCRIPTION: Commands for running tests in the Dash project. This includes general pytest execution, running specific test directories, and filtering tests by name using the -k flag. These commands are essential for verifying code changes and ensuring project stability.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_11
+
+LANGUAGE: bash
+CODE:
+```
+npm run test
+# Runs all tests (pytest and jest renderer unit tests)
+```
+
+LANGUAGE: bash
+CODE:
+```
+pytest
+# Runs pytest tests
+```
+
+LANGUAGE: bash
+CODE:
+```
+pytest tests/unit
+# Runs tests from the unit test directory
+```
+
+LANGUAGE: bash
+CODE:
+```
+pytest -k cbcx004
+# Runs a single test case matching 'cbcx004'
+```
+
+LANGUAGE: bash
+CODE:
+```
+pytest -k cbcx
+# Runs all test cases matching 'cbcx'
+```
+
+----------------------------------------
+
+TITLE: Dash Component Update Tool
+DESCRIPTION: A command-line tool used to update build artifacts and dependencies for specific Dash component packages after making changes. It ensures that modifications are correctly integrated into the Dash build process.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CONTRIBUTING.md#_snippet_9
+
+LANGUAGE: shell
+CODE:
+```
+dash-update-components "dash-core-components"
+# Updates build artifacts and dependencies for dash-core-components.
+
+dash-update-components all
+# Updates all component packages by default.
+```
+
+----------------------------------------
+
+TITLE: Create Production Build and Publish
+DESCRIPTION: Commands to build the production code, create a Python source distribution (sdist), test the tarball, and publish to PyPI and NPM.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-html-components/README.md#_snippet_5
+
+LANGUAGE: sh
+CODE:
+```
+$ npm run build
+```
+
+LANGUAGE: python
+CODE:
+```
+$ python setup.py sdist
+```
+
+LANGUAGE: sh
+CODE:
+```
+$ pip install dash-html-components-<new-version>.tar.gz
+```
+
+LANGUAGE: sh
+CODE:
+```
+$ twine upload dist/*
+```
+
+LANGUAGE: sh
+CODE:
+```
+$ rimraf dist
+```
+
+LANGUAGE: sh
+CODE:
+```
+$ npm publish
+```
+
+----------------------------------------
+
+TITLE: Dash Upload Component Styling with R
+DESCRIPTION: This example demonstrates how to style the `dccUpload` component in Plotly Dash using R. It shows how to embed buttons, links, or custom divs within the upload component to control its appearance and user interaction, such as drag-and-drop functionality.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_46
+
+LANGUAGE: R
+CODE:
+```
+library(dashHtmlComponents)
+library(dash)
+
+app = Dash$new()
+
+app$layout(htmlDiv(list(
+  dccUpload(htmlButton('Upload File')),
+
+  htmlHr(),
+
+  dccUpload(htmlA('Upload File')),
+
+  htmlHr(),
+
+  dccUpload(list(
+    'Drag and Drop or ',
+    htmlA('Select a File')
+    ), style=list(
+      'width'= '100%',
+      'height'= '60px',
+      'lineHeight'= '60px',
+      'borderWidth'= '1px',
+      'borderStyle'= 'dashed',
+      'borderRadius'= '5px',
+      'textAlign'= 'center'
+    ))
+)))
+
+app$run_server()
+```
+
+----------------------------------------
+
+TITLE: Add New Browser Storage Methods to Dash Testing
+DESCRIPTION: Introduces three new `dash.testing` methods for clearing browser storage: `clear_local_storage`, `clear_session_storage`, and `clear_storage`. These utilities simplify test setup and teardown by allowing programmatic control over browser storage.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CHANGELOG.md#_snippet_88
+
+LANGUAGE: APIDOC
+CODE:
+```
+dash.testing methods for storage:
+  clear_local_storage(): Clears all items from localStorage.
+  clear_session_storage(): Clears all items from sessionStorage.
+  clear_storage(): Clears all items from both localStorage and sessionStorage.
+```
+
+----------------------------------------
+
+TITLE: Pytest Plugin Disablement Fix for Dash Testing
+DESCRIPTION: Corrects an issue where the pytest plugin was not properly disabled if `dash[testing]` was not installed, preventing unexpected behavior in environments without the testing dependencies.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CHANGELOG.md#_snippet_39
+
+LANGUAGE: APIDOC
+CODE:
+```
+dash.testing:
+  Pytest Plugin: Now correctly disabled if 'dash[testing]' is not installed, improving dependency management.
+```
+
+----------------------------------------
+
+TITLE: Configure DatePicker RTL and First Day of Week
+DESCRIPTION: Demonstrates configuring the `dccDatePickerSingle` component in Plotly Dash. It shows how to enable right-to-left rendering using `is_RTL=TRUE` and set the first day of the week with `first_day_of_week`. The example also includes date formatting.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_31
+
+LANGUAGE: R
+CODE:
+```
+dccDatePickerSingle(
+  is_RTL=TRUE,
+  first_day_of_week=3,
+  date=format(as.Date("2017-6-21"), format = "%Y,%m,%d")
+  )
+# Displays "06/21/2017"
+```
+
+----------------------------------------
+
+TITLE: DatePickerRange: Right-to-Left and First Day of Week
+DESCRIPTION: Illustrates configuring the DatePickerRange for right-to-left rendering and specifying the first day of the week. The is_RTL property enables RTL, and first_day_of_week sets the starting day (e.g., 3 for Tuesday).
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_37
+
+LANGUAGE: R
+CODE:
+```
+dccDatePickerRange(
+  is_RTL = TRUE,
+  first_day_of_week = 3,
+  start_date= format(as.Date("2017-6-21"), format = "%Y,%m,%d")
+)
+```
+
+----------------------------------------
+
+TITLE: Dash Callback with Component References and Auto-Generated IDs
+DESCRIPTION: This snippet demonstrates how Dash `callback` now accepts component objects directly for `Input`, `State`, and `Output`, allowing Dash to auto-generate component IDs if not explicitly provided. It includes examples using standard assignment and the Python 3.8+ walrus operator. Note that auto-generated IDs are restricted when using `dash_snapshots` or component `persistence`.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CHANGELOG.md#_snippet_54
+
+LANGUAGE: Python
+CODE:
+```
+my_input = dcc.Input()
+my_output = html.Div()
+app.layout = html.Div([my_input, my_output])
+
+@dash.callback(Output(my_output, 'children'), Input(my_input, 'value'))
+def update(value):
+    return f'You have entered {value}'
+```
+
+LANGUAGE: Python
+CODE:
+```
+app.layout = html.Div([
+    my_input := dcc.Input(),
+    my_output := html.Div()
+])
+
+@dash.callback(Output(my_output, 'children'), Input(my_input, 'value'))
+def update(value):
+    return f'You have entered {value}'
+```
+
+----------------------------------------
+
+TITLE: Dash Table Style Merge Logic Example
+DESCRIPTION: Illustrates the merging behavior of style properties in Dash Table, showing how properties from higher priority levels override those from lower priority levels, while unique properties from both levels are combined.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-table/CHANGELOG.md#_snippet_77
+
+LANGUAGE: APIDOC
+CODE:
+```
+A = {
+    background_color: 'floralwhite',
+    color: 'red',
+    font_type: 'monospace',
+    width: 100
+}
+
+B = {
+    color: 'black',
+    font_size: 22
+}
+
+A+B = {
+    background_color: 'floralwhite', // from A, not overridden
+    color: 'black', // from B, A overridden
+    font_size: 22, // from B
+    font_type: 'monospace', // from A
+    width: 100 // from A
+}
+```
+
+----------------------------------------
+
+TITLE: Publish Dash HTML Components to NPM
+DESCRIPTION: Optional command to publish the component to NPM. Publishing to NPM makes the JavaScript bundles available on the unpkg CDN, which Dash uses by default to serve component libraries unless `serve_locally` is set to `True`.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-html-components/README.md#_snippet_10
+
+LANGUAGE: Shell
+CODE:
+```
+npm publish
+```
+
+----------------------------------------
+
+TITLE: Control Log Handler Addition in Dash App Initialization
+DESCRIPTION: Introduces `add_log_handler=True` to the `Dash` constructor, allowing users to prevent a default log stream handler from being added, which can be useful for custom logging setups.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CHANGELOG.md#_snippet_33
+
+LANGUAGE: APIDOC
+CODE:
+```
+dash.Dash:
+  __init__(..., add_log_handler: bool = True, ...)
+    add_log_handler: If False, prevents a log stream handler from being added to the logger.
+```
+
+----------------------------------------
+
+TITLE: Create Python Distribution Tarball for Dash HTML Components
+DESCRIPTION: Command to generate a source distribution tarball (`.tar.gz`) in the `dist/` folder. This tarball is the standard format for publishing Python packages to PyPI.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-html-components/README.md#_snippet_6
+
+LANGUAGE: Python
+CODE:
+```
+python setup.py sdist
+```
+
+----------------------------------------
+
+TITLE: Dash Table Column Width Percentage and Default Usage
+DESCRIPTION: Provides examples and guidelines for implementing percentage-based column widths and utilizing the 'fit to content' default behavior in Dash Table, including necessary 'content_style' and 'table_style' configurations.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-table/CHANGELOG.md#_snippet_80
+
+LANGUAGE: APIDOC
+CODE:
+```
+content_style='grow'
+
+table_style=[{ selector: '.dash-spreadsheet', rule: 'width: 100%; max-width: 100%' }]
+
+columns=[{
+    id: 'column',
+    width: '40%'
+}]
+```
+
+----------------------------------------
+
+TITLE: Replace Deprecated dcc.LogoutButton with html.A
+DESCRIPTION: The `dcc.LogoutButton` component is deprecated. It can be replaced with a standard `html.Button` or `html.A` element. For example, on a Dash Enterprise instance, you can use `html.A` to link to the logout URL retrieved from environment variables.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/CHANGELOG.md#_snippet_11
+
+LANGUAGE: Python
+CODE:
+```
+html.A(href=os.getenv('DASH_LOGOUT_URL'))
+```
+
+----------------------------------------
+
+TITLE: DatePickerSingle App Layout and Callback
+DESCRIPTION: Demonstrates setting up a basic Dash application with a DatePickerSingle component. It includes defining the layout with the date picker and an output div, and a callback function to update the output based on the selected date.
+
+SOURCE: https://github.com/plotly/dash/blob/dev/components/dash-core-components/vignettes/dash-core-components.html#_snippet_26
+
+LANGUAGE: R
+CODE:
+```
+library(dashHtmlComponents)
+library(dash)
+
+app = Dash$new()
+
+app$layout(
+  htmlDiv(
+    list(
+      dccDatePickerSingle(
+        id='my-date-picker-single',
+        min_date_allowed=as.Date('1995-8-5'),
+        max_date_allowed=as.Date('2017-9-19'),
+        initial_visible_month=as.Date('2017-8-5'),
+        date = as.POSIXct("2017-08-25 23:59:59", tz = "GMT")
+      ),
+      htmlDiv(id='output-container-date-picker-single')
+    )
+  )
+)
+
+app$callback(
+  output = list(id='output-container-date-picker-single', property = 'children'),
+  params = list(input(id = 'my-date-picker-single', property = 'date')),
+  function(date){
+    if(is.null(date) == FALSE){
+      date = format(as.Date(date), format = '%B %d,%Y')
+      sprintf('You have selected: %s', date)
+    }
+  }
+)
+```

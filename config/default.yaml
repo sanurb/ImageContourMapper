@@ -1,0 +1,26 @@
+# Default configuration for contour mapping
+# All parameters have sensible defaults for general use
+
+# Gaussian smoothing parameter
+sigma: 1.0  # Standard deviation for Gaussian kernel (>= 0.0)
+
+# Sobel gradient parameters
+sobel_ksize: 3  # Kernel size for Sobel operator (3, 5, or 7)
+
+# Canny edge detection parameters
+canny_low: 50   # Lower threshold for hysteresis (0-255)
+canny_high: 150 # Upper threshold for hysteresis (0-255, must be > canny_low)
+
+# Contour extraction levels
+levels: [50, 100, 150, 200]  # Intensity levels for contour extraction (0-255)
+
+# UI/Preview settings
+downsample_for_preview: true  # Downsample large images for faster UI updates
+
+# Export settings
+export_dpi: 300  # DPI for raster exports
+export_quality: 95  # JPEG quality (0-100)
+
+# Processing limits
+max_image_size_mb: 50  # Maximum image size in MB
+cache_max_size: 100    # Maximum number of cached results
